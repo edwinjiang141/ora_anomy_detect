@@ -1,0 +1,22 @@
+create table topsql_disk_per_result(GATH_TIME timestamp,DB_NAME varchar2(10),dbid number,INST_ID number,sql_id varchar2(13),plan_hash_value number,buffer_delta_data number,prob number,pred number);
+alter table topsql_disk_per_result add constraint topsql_disk_per_result_pri primary key (gath_time,DBID,INST_ID,SQL_ID,PLAN_HASH_VALUE);                    
+create table topsql_disk_per_result_his(GATH_TIME timestamp,DB_NAME varchar2(30),dbid number,INST_ID number,sql_id varchar2(13),plan_hash_value number,disk_delta_data number,prob number,pred number);
+alter table topsql_disk_per_result_his add constraint topsql_disk_per_result_hist_pri primary key (gath_time,DBID,INST_ID,SQL_ID,PLAN_HASH_VALUE);
+create table topsql_buffer_per_result(GATH_TIME timestamp,DB_NAME varchar2(10),dbid number,INST_ID number,sql_id varchar2(13),plan_hash_value number,buffer_delta_data number,prob number,pred number);
+alter table topsql_buffer_per_result add constraint topsql_buffer_per_result_pri primary key (gath_time,DBID,INST_ID,SQL_ID,PLAN_HASH_VALUE);
+create table topsql_buffer_per_result_his(GATH_TIME timestamp,DB_NAME varchar2(30),dbid number,INST_ID number,sql_id varchar2(13),plan_hash_value number,buffer_delta_data number,prob number,pred number);
+alter table topsql_buffer_per_result_his add constraint topsql_buffer_per_result_his_pri primary key (gath_time,DBID,INST_ID,SQL_ID,PLAN_HASH_VALUE);
+alter table topsql_esm_data modify (type varchar2(20));
+alter table topsql_skew_data modify (type varchar2(20));
+@ORA_PRE_DEAL_SQLDATA.sql
+@ORA_RUN_DETECT_BUFFER_MODEL.sql
+@ORA_RUN_DETECT_BUFFER_PER_MODEL.sql
+@ORA_RUN_DETECT_CPU_MODEL.sql
+@ORA_RUN_DETECT_DISK_MODEL.sql
+@ORA_RUN_DETECT_DISK_PER_MODEL.sql
+@ORA_RUN_DETECT_ELAP_MODEL.sql
+@ORA_RUN_DETECT_EXEC_MODEL.sql
+update top_sql_delta_data set execs_delta=1 where execs_delta <1
+
+update 	em_tasks.py
+add ORA_RUN_DETECT_BUFFER_PER_MODEL and  ORA_RUN_DETECT_DISK_PER_MODEL
