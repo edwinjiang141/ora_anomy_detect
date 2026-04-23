@@ -254,7 +254,7 @@ Buffer/Disk/Elap/Execs 及 `***_PER`_*（per execution）** 文件遵循同一�
 
 - 每 `(sql_id, plan_hash_value) × 5 指标 × 2 算法（Skew/ESM）`，在一个 1000 SQL 的库里即 **≥ 10000 个动态对象**，且每次告警判定会 `DROP + CREATE` 一次 SVM 模型。副作用：
   - `DBA_MINING_MODELS` / `DBA_MINING_MODEL_SETTINGS` 数据字典暴增，AWR 快照与 `dbms_stats` 自身会变慢。
-  - `DM$VP*`、`ODMR$*` 等 Data Miner 伴生对象若 `skew_table.sql` 没按期跑，SYSAUX 爆表。
+  - `DM$VP`*、`ODMR$`* 等 Data Miner 伴生对象若 `skew_table.sql` 没按期跑，SYSAUX 爆表。
   - `DBMS_DATA_MINING.CREATE_MODEL` 需要库级锁，**并发建模会互相阻塞**。
 - **整改（强烈建议）**：
   - **SQL 分层**：按"DB Time 贡献占比"取 **TopN（例如 200）** SQL 独立建模；其余归入 **每 schema 一个全局模型** 或**规则分支**。TopN + 长尾规则的组合是业界通用方案（Dynatrace Davis / Datadog Watchdog 内部也按此分层）。
